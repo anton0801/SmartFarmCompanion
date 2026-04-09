@@ -1,4 +1,6 @@
 import SwiftUI
+import Combine
+import Network
 
 struct SplashView: View {
     @EnvironmentObject var appState: AppState
@@ -11,103 +13,180 @@ struct SplashView: View {
     @State private var ringScale: CGFloat = 0.5
     @State private var ringOpacity: Double = 0
     @State private var particles: [Particle] = SplashView.generateParticles()
+    
+    @StateObject private var app: SmartFarmApplication
+    @State private var networkMonitor = NWPathMonitor()
+    @State private var cancellables = Set<AnyCancellable>()
+    
+    init() {
+        let storage = UserDefaultsStorageService()
+        let validation = FirebaseValidationService()
+        let network = HTTPNetworkService()
+        let notification = SystemNotificationService()
+        
+        _app = StateObject(wrappedValue: SmartFarmApplication(
+            storage: storage,
+            validation: validation,
+            network: network,
+            notification: notification
+        ))
+    }
 
     var body: some View {
-        ZStack {
-            // Background
-            LinearGradient(
-                colors: [Color(hex: "#1A3A26"), Color(hex: "#2F855A"), Color(hex: "#276749")],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
-
-            // Particles
-            if particlesVisible {
-                ForEach(particles) { particle in
-                    ParticleView(particle: particle)
-                }
-            }
-
-            // Decorative rings
+        NavigationView {
             ZStack {
-                Circle()
-                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
-                    .frame(width: 280, height: 280)
-                    .scaleEffect(ringScale)
-                    .opacity(ringOpacity)
+                // Background
+                LinearGradient(
+                    colors: [Color(hex: "#1A3A26"), Color(hex: "#2F855A"), Color(hex: "#276749")],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .ignoresSafeArea()
+                
+                GeometryReader { geometry in
+                    Image("loading_m_screen_bg")
+                        .resizable().scaledToFill()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .ignoresSafeArea()
+                        .blur(radius: 10)
+                        .opacity(0.7)
+                }
+                .ignoresSafeArea()
 
-                Circle()
-                    .stroke(Color.white.opacity(0.05), lineWidth: 1)
-                    .frame(width: 360, height: 360)
-                    .scaleEffect(ringScale * 0.9)
-                    .opacity(ringOpacity * 0.7)
+                // Particles
+                if particlesVisible {
+                    ForEach(particles) { particle in
+                        ParticleView(particle: particle)
+                    }
+                }
 
-                Circle()
-                    .stroke(Color.farmYellow.opacity(0.15), lineWidth: 1)
-                    .frame(width: 200, height: 200)
-                    .scaleEffect(ringScale)
-                    .opacity(ringOpacity)
-            }
-
-            VStack(spacing: 0) {
-                Spacer()
-
-                // Logo
+                // Decorative rings
                 ZStack {
                     Circle()
-                        .fill(Color.white.opacity(0.12))
-                        .frame(width: 120, height: 120)
+                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                        .frame(width: 280, height: 280)
+                        .scaleEffect(ringScale)
+                        .opacity(ringOpacity)
 
                     Circle()
-                        .fill(Color.white.opacity(0.08))
-                        .frame(width: 100, height: 100)
+                        .stroke(Color.white.opacity(0.05), lineWidth: 1)
+                        .frame(width: 360, height: 360)
+                        .scaleEffect(ringScale * 0.9)
+                        .opacity(ringOpacity * 0.7)
 
-                    VStack(spacing: 2) {
-                        Text("🌿")
-                            .font(.system(size: 36))
-                        Text("🐔")
-                            .font(.system(size: 28))
-                    }
+                    Circle()
+                        .stroke(Color.farmYellow.opacity(0.15), lineWidth: 1)
+                        .frame(width: 200, height: 200)
+                        .scaleEffect(ringScale)
+                        .opacity(ringOpacity)
                 }
-                .scaleEffect(logoScale)
-                .opacity(logoOpacity)
 
-                Spacer().frame(height: 28)
+                VStack(spacing: 0) {
+                    Spacer()
 
-                // App Name
-                Text("Smart Farm Companion")
-                    .font(.system(size: 40, weight: .black, design: .rounded))
-                    .foregroundColor(.white)
-                    .offset(y: titleOffset)
-                    .opacity(titleOpacity)
+                    // Logo
+                    ZStack {
+                        Circle()
+                            .fill(Color.white.opacity(0.12))
+                            .frame(width: 120, height: 120)
 
-                Text("Loading your data.")
-                    .font(.system(size: 16, weight: .medium, design: .rounded))
-                    .foregroundColor(.white.opacity(0.7))
-                    .tracking(2)
-                    .offset(y: titleOffset)
-                    .opacity(subtitleOpacity)
+                        Circle()
+                            .fill(Color.white.opacity(0.08))
+                            .frame(width: 100, height: 100)
 
-                Spacer()
-
-                // Loading indicator
-                VStack(spacing: 12) {
-                    HStack(spacing: 8) {
-                        ForEach(0..<5) { i in
-                            LoadingDot(index: i)
+                        VStack(spacing: 2) {
+                            Text("🌿")
+                                .font(.system(size: 36))
+                            Text("🐔")
+                                .font(.system(size: 28))
                         }
                     }
-                    Text("Loading your farm...")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
-                        .foregroundColor(.white.opacity(0.5))
+                    .scaleEffect(logoScale)
+                    .opacity(logoOpacity)
+
+                    Spacer().frame(height: 28)
+
+                    // App Name
+                    Text("Smart Farm Companion")
+                        .font(.system(size: 40, weight: .black, design: .rounded))
+                        .foregroundColor(.white)
+                        .offset(y: titleOffset)
+                        .opacity(titleOpacity)
+
+                    Text("Loading your data.")
+                        .font(.system(size: 16, weight: .medium, design: .rounded))
+                        .foregroundColor(.white.opacity(0.7))
+                        .tracking(2)
+                        .offset(y: titleOffset)
+                        .opacity(subtitleOpacity)
+
+                    Spacer()
+
+                    // Loading indicator
+                    VStack(spacing: 12) {
+                        HStack(spacing: 8) {
+                            ForEach(0..<5) { i in
+                                LoadingDot(index: i)
+                            }
+                        }
+                        Text("Loading your farm...")
+                            .font(.system(size: 12, weight: .medium, design: .rounded))
+                            .foregroundColor(.white.opacity(0.5))
+                    }
+                    .opacity(subtitleOpacity)
+                    .padding(.bottom, 60)
+                    
+                    NavigationLink(
+                        destination: SmartFarmWebView().navigationBarHidden(true),
+                        isActive: $app.navigateToWeb
+                    ) { EmptyView() }
+                    
+                    NavigationLink(
+                        destination: RootView().navigationBarBackButtonHidden(true),
+                        isActive: $app.navigateToMain
+                    ) { EmptyView() }
                 }
-                .opacity(subtitleOpacity)
-                .padding(.bottom, 60)
+            }
+            .fullScreenCover(isPresented: $app.showPermissionPrompt) {
+                SmartFarmNotificationView(app: app)
+            }
+            .fullScreenCover(isPresented: $app.showOfflineView) {
+                UnavailableView()
+            }
+            .onAppear {
+                setupStreams()
+                setupNetworkMonitoring()
+                app.initialize()
+                startAnimations()
             }
         }
-        .onAppear { startAnimations() }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
+    
+    private func setupStreams() {
+          NotificationCenter.default.publisher(for: Notification.Name("ConversionDataReceived"))
+              .compactMap { $0.userInfo?["conversionData"] as? [String: Any] }
+              .sink { data in
+                  app.handleTracking(data)
+              }
+              .store(in: &cancellables)
+          
+          NotificationCenter.default.publisher(for: Notification.Name("deeplink_values"))
+              .compactMap { $0.userInfo?["deeplinksData"] as? [String: Any] }
+              .sink { data in
+                  app.handleNavigation(data)
+              }
+              .store(in: &cancellables)
+      }
+      
+      private func setupNetworkMonitoring() {
+          networkMonitor.pathUpdateHandler = { path in
+              Task { @MainActor in
+                  app.networkStatusChanged(path.status == .satisfied)
+              }
+          }
+          networkMonitor.start(queue: .global(qos: .background))
+      }
 
     private func startAnimations() {
         withAnimation(.spring(response: 0.7, dampingFraction: 0.6).delay(0.2)) {
@@ -125,11 +204,6 @@ struct SplashView: View {
         withAnimation(.easeIn(duration: 0.4).delay(0.9)) {
             subtitleOpacity = 1.0
             particlesVisible = true
-        }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
-            withAnimation(.easeInOut(duration: 0.5)) {
-                appState.showSplash = false
-            }
         }
     }
 
@@ -199,4 +273,94 @@ struct LoadingDot: View {
                 }
             }
     }
+}
+
+struct SmartFarmNotificationView: View {
+    let app: SmartFarmApplication
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                Image("notifications_screen_bg")
+                    .resizable().scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea().opacity(0.9)
+                
+                VStack(spacing: 12) {
+                    Spacer()
+                    titleText
+                    subtitleText
+                    actionButtons
+                }
+                .padding(.bottom, 24)
+            }
+        }
+        .ignoresSafeArea()
+        .preferredColorScheme(.dark)
+    }
+    
+    private var titleText: some View {
+        Text("ALLOW NOTIFICATIONS ABOUT BONUSES AND PROMOS")
+            .font(.system(size: 24, weight: .heavy))
+            .foregroundColor(.white)
+            .padding(.horizontal, 12)
+            .multilineTextAlignment(.center)
+    }
+    
+    private var subtitleText: some View {
+        Text("STAY TUNED WITH BEST OFFERS FROM OUR CASINO")
+            .font(.system(size: 16, weight: .bold))
+            .foregroundColor(.white.opacity(0.7))
+            .padding(.horizontal, 12)
+            .multilineTextAlignment(.center)
+    }
+    
+    private var actionButtons: some View {
+        VStack(spacing: 12) {
+            Button {
+                app.requestPermission()
+            } label: {
+                Image("claim_btn")
+                    .resizable()
+                    .frame(width: 300, height: 55)
+            }
+            
+            Button {
+                app.deferPermission()
+            } label: {
+                Text("Skip")
+                    .font(.headline)
+                    .foregroundColor(.white)
+                    .opacity(0.8)
+            }
+        }
+        .padding(.horizontal, 12)
+    }
+}
+
+struct UnavailableView: View {
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                Image("wifi_alert_bg")
+                    .resizable().scaledToFill()
+                    .frame(width: geometry.size.width, height: geometry.size.height)
+                    .ignoresSafeArea()
+                    .blur(radius: 10)
+                    .opacity(0.7)
+                
+                Image("wifi_alert")
+                    .resizable()
+                    .frame(width: 250, height: 220)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+#Preview {
+    SplashView()
 }

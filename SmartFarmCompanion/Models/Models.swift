@@ -168,6 +168,44 @@ struct FarmEvent: Identifiable, Codable {
     var isOverdue: Bool { !isCompleted && date < Date() }
 }
 
+enum AppEvent {
+    case initialize
+    case trackingReceived([String: Any])
+    case navigationReceived([String: Any])
+    case validationSucceeded
+    case validationFailed
+    case attributionFetched([String: Any])
+    case attributionFailed
+    case endpointFetched(String)
+    case endpointFailed
+    case permissionGranted
+    case permissionDenied
+    case permissionDeferred
+    case networkConnected
+    case networkDisconnected
+    case timeout
+}
+
+// MARK: - Permission State
+
+struct PermissionState: Equatable {
+    var isGranted: Bool
+    var isDenied: Bool
+    var lastAsked: Date?
+    
+    var canAsk: Bool {
+        guard !isGranted && !isDenied else { return false }
+        if let date = lastAsked {
+            return Date().timeIntervalSince(date) / 86400 >= 3
+        }
+        return true
+    }
+    
+    static var initial: PermissionState {
+        PermissionState(isGranted: false, isDenied: false, lastAsked: nil)
+    }
+}
+
 enum EventType: String, Codable, CaseIterable {
     case vaccination = "Vaccination"
     case cleaning = "Cleaning"
@@ -364,6 +402,56 @@ enum PhotoCategory: String, Codable, CaseIterable {
         }
     }
 }
+
+enum AppStateMain: Equatable {
+    case idle
+    case loading(LoadingContext)
+    case validating(ValidationContext)
+    case fetchingAttribution(AttributionContext)
+    case fetchingEndpoint(EndpointContext)
+    case awaitingPermission(PermissionContext)
+    case ready(ReadyContext)
+    case failed(FailureContext)
+    case offline
+    
+    struct LoadingContext: Equatable {
+        var tracking: [String: String]
+        var navigation: [String: String]
+        var hasStoredEndpoint: Bool
+    }
+    
+    struct ValidationContext: Equatable {
+        var tracking: [String: String]
+    }
+    
+    struct AttributionContext: Equatable {
+        var deviceID: String
+        var navigation: [String: String]
+    }
+    
+    struct EndpointContext: Equatable {
+        var tracking: [String: String]
+    }
+    
+    struct PermissionContext: Equatable {
+        var endpoint: String
+        var canAskPermission: Bool
+    }
+    
+    struct ReadyContext: Equatable {
+        var endpoint: String
+        var permissionGranted: Bool
+    }
+    
+    struct FailureContext: Equatable {
+        var reason: String
+    }
+}
+
+// MARK: - State Machine Events
+
+
+
 
 // MARK: - Diary Entry
 struct DiaryEntry: Identifiable, Codable {

@@ -1,7 +1,7 @@
 {
   "images" : [
     {
-      "filename" : "Icon_ios-11.png",
+      "filename" : "Icon_ios-2.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -13,7 +13,7 @@
           "value" : "dark"
         }
       ],
-      "filename" : "Icon_ios-11 1.png",
+      "filename" : "Icon_ios-2 1.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"
@@ -25,7 +25,7 @@
           "value" : "tinted"
         }
       ],
-      "filename" : "Icon_ios-11 2.png",
+      "filename" : "Icon_ios-2 2.png",
       "idiom" : "universal",
       "platform" : "ios",
       "size" : "1024x1024"

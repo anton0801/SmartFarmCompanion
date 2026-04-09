@@ -8,11 +8,43 @@
 
 /* Begin PBXBuildFile section */
 		8F67764B2F74198000BA1736 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8F67764A2F74197C00BA1736 /* codemagic.yaml */; };
+		8F6779E22F7FE6EE00BA1736 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 8F6779E12F7FE6EE00BA1736 /* FirebaseDatabase */; };
+		8F6779E42F7FE6EE00BA1736 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F6779E32F7FE6EE00BA1736 /* FirebaseMessaging */; };
+		8F6779E72F7FE6F700BA1736 /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F6779E62F7FE6F700BA1736 /* AppsFlyerLib */; };
+		8F6779FE2F7FF71700BA1736 /* NotificationSmartFarmExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8F6779F72F7FF71700BA1736 /* NotificationSmartFarmExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F677A062F7FF72300BA1736 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F677A052F7FF72300BA1736 /* FirebaseMessaging */; };
+		8F677D732F86C4DF00BA1736 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 8F677D722F86C4DF00BA1736 /* PostgREST */; };
+		8F677D752F86C4DF00BA1736 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 8F677D742F86C4DF00BA1736 /* Supabase */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8F6779FC2F7FF71700BA1736 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F370D8C2F6C2ED50040467C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F6779F62F7FF71700BA1736;
+			remoteInfo = NotificationSmartFarmExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8F677A032F7FF71700BA1736 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F6779FE2F7FF71700BA1736 /* NotificationSmartFarmExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		8F370D942F6C2ED50040467C /* SmartFarmCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartFarmCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F67764A2F74197C00BA1736 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
+		8F6779F72F7FF71700BA1736 /* NotificationSmartFarmExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationSmartFarmExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -22,6 +54,13 @@
 				Info.plist,
 			);
 			target = 8F370D932F6C2ED50040467C /* SmartFarmCompanion */;
+		};
+		8F677A022F7FF71700BA1736 /* Exceptions for "NotificationSmartFarmExtension" folder in "NotificationSmartFarmExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8F6779F62F7FF71700BA1736 /* NotificationSmartFarmExtension */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -34,6 +73,14 @@
 			path = SmartFarmCompanion;
 			sourceTree = "<group>";
 		};
+		8F6779F82F7FF71700BA1736 /* NotificationSmartFarmExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8F677A022F7FF71700BA1736 /* Exceptions for "NotificationSmartFarmExtension" folder in "NotificationSmartFarmExtension" target */,
+			);
+			path = NotificationSmartFarmExtension;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +88,19 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F677D752F86C4DF00BA1736 /* Supabase in Frameworks */,
+				8F677D732F86C4DF00BA1736 /* PostgREST in Frameworks */,
+				8F6779E42F7FE6EE00BA1736 /* FirebaseMessaging in Frameworks */,
+				8F6779E22F7FE6EE00BA1736 /* FirebaseDatabase in Frameworks */,
+				8F6779E72F7FE6F700BA1736 /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F6779F42F7FF71700BA1736 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F677A062F7FF72300BA1736 /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +112,8 @@
 			children = (
 				8F67764A2F74197C00BA1736 /* codemagic.yaml */,
 				8F370D962F6C2ED50040467C /* SmartFarmCompanion */,
+				8F6779F82F7FF71700BA1736 /* NotificationSmartFarmExtension */,
+				8F677A042F7FF72300BA1736 /* Frameworks */,
 				8F370D952F6C2ED50040467C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,8 +122,16 @@
 			isa = PBXGroup;
 			children = (
 				8F370D942F6C2ED50040467C /* SmartFarmCompanion.app */,
+				8F6779F72F7FF71700BA1736 /* NotificationSmartFarmExtension.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8F677A042F7FF72300BA1736 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,20 +144,50 @@
 				8F370D902F6C2ED50040467C /* Sources */,
 				8F370D912F6C2ED50040467C /* Frameworks */,
 				8F370D922F6C2ED50040467C /* Resources */,
+				8F677A032F7FF71700BA1736 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8F6779FD2F7FF71700BA1736 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F370D962F6C2ED50040467C /* SmartFarmCompanion */,
 			);
 			name = SmartFarmCompanion;
 			packageProductDependencies = (
+				8F6779E12F7FE6EE00BA1736 /* FirebaseDatabase */,
+				8F6779E32F7FE6EE00BA1736 /* FirebaseMessaging */,
+				8F6779E62F7FE6F700BA1736 /* AppsFlyerLib */,
+				8F677D722F86C4DF00BA1736 /* PostgREST */,
+				8F677D742F86C4DF00BA1736 /* Supabase */,
 			);
 			productName = SmartFarmCompanion;
 			productReference = 8F370D942F6C2ED50040467C /* SmartFarmCompanion.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8F6779F62F7FF71700BA1736 /* NotificationSmartFarmExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F6779FF2F7FF71700BA1736 /* Build configuration list for PBXNativeTarget "NotificationSmartFarmExtension" */;
+			buildPhases = (
+				8F6779F32F7FF71700BA1736 /* Sources */,
+				8F6779F42F7FF71700BA1736 /* Frameworks */,
+				8F6779F52F7FF71700BA1736 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F6779F82F7FF71700BA1736 /* NotificationSmartFarmExtension */,
+			);
+			name = NotificationSmartFarmExtension;
+			packageProductDependencies = (
+				8F677A052F7FF72300BA1736 /* FirebaseMessaging */,
+			);
+			productName = NotificationSmartFarmExtension;
+			productReference = 8F6779F72F7FF71700BA1736 /* NotificationSmartFarmExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -102,6 +202,9 @@
 					8F370D932F6C2ED50040467C = {
 						CreatedOnToolsVersion = 16.4;
 					};
+					8F6779F62F7FF71700BA1736 = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 8F370D8F2F6C2ED50040467C /* Build configuration list for PBXProject "SmartFarmCompanion" */;
@@ -113,12 +216,18 @@
 			);
 			mainGroup = 8F370D8B2F6C2ED50040467C;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8F6779E02F7FE6EE00BA1736 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8F6779E52F7FE6F700BA1736 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+				8F677D712F86C4DF00BA1736 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F370D952F6C2ED50040467C /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8F370D932F6C2ED50040467C /* SmartFarmCompanion */,
+				8F6779F62F7FF71700BA1736 /* NotificationSmartFarmExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -132,6 +241,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F6779F52F7FF71700BA1736 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -142,7 +258,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F6779F32F7FF71700BA1736 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8F6779FD2F7FF71700BA1736 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F6779F62F7FF71700BA1736 /* NotificationSmartFarmExtension */;
+			targetProxy = 8F6779FC2F7FF71700BA1736 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F370D9E2F6C2ED70040467C /* Debug */ = {
@@ -274,6 +405,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "This application uses your camera to take photos of your birds for the photo journal and AI health diagnosis.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This application uses your location to show local weather conditions relevant to your farm.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This application accesses your photo library so you can add existing photos to your farm journal.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Smart Farm Companion may use limited device-level information to support farm management features, monitor app performance, and improve reliability. This data is used only for internal analytics and ongoing enhancements. It is not used to track users across other apps or websites and is not shared with third parties for advertising purposes.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -288,7 +420,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.smarfarcoo.SmartFarmCompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -317,6 +449,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "This application uses your camera to take photos of your birds for the photo journal and AI health diagnosis.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This application uses your location to show local weather conditions relevant to your farm.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "This application accesses your photo library so you can add existing photos to your farm journal.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Smart Farm Companion may use limited device-level information to support farm management features, monitor app performance, and improve reliability. This data is used only for internal analytics and ongoing enhancements. It is not used to track users across other apps or websites and is not shared with third parties for advertising purposes.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -331,7 +464,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.smarfarcoo.SmartFarmCompanion;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -342,6 +475,67 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8F677A002F7FF71700BA1736 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationSmartFarmExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationSmartFarmExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarfarcoo.SmartFarmCompanion.NotificationSmartFarmExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F677A012F7FF71700BA1736 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationSmartFarmExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationSmartFarmExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smarfarcoo.SmartFarmCompanion.NotificationSmartFarmExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -366,7 +560,76 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8F6779FF2F7FF71700BA1736 /* Build configuration list for PBXNativeTarget "NotificationSmartFarmExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F677A002F7FF71700BA1736 /* Debug */,
+				8F677A012F7FF71700BA1736 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F6779E02F7FE6EE00BA1736 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+		8F6779E52F7FE6F700BA1736 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.17.9;
+			};
+		};
+		8F677D712F86C4DF00BA1736 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F6779E12F7FE6EE00BA1736 /* FirebaseDatabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F6779E02F7FE6EE00BA1736 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseDatabase;
+		};
+		8F6779E32F7FE6EE00BA1736 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F6779E02F7FE6EE00BA1736 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F6779E62F7FE6F700BA1736 /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F6779E52F7FE6F700BA1736 /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8F677A052F7FF72300BA1736 /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F6779E02F7FE6EE00BA1736 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F677D722F86C4DF00BA1736 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F677D712F86C4DF00BA1736 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		8F677D742F86C4DF00BA1736 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F677D712F86C4DF00BA1736 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F370D8C2F6C2ED50040467C /* Project object */;
 }
